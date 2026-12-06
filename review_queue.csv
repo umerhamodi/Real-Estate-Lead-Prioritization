@@ -1,0 +1,3 @@
+lead_id,model_score,action
+demo-01,0.710174,review_manually
+demo-02,0.669828,review_manually

@@ -1,0 +1,17 @@
+{
+  "features": [
+    "property_views",
+    "return_visits",
+    "budget_match",
+    "recent_inquiry"
+  ],
+  "weights": [
+    -3.2381869767152747,
+    1.6424374313965362,
+    1.2312257530255166,
+    0.3332998397393743,
+    0.9274532830021143
+  ],
+  "threshold": 0.3517652891424622,
+  "capacity_fraction": 0.25
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Prioritization Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/dashboard.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner"><span class="brand"><span class="brand-icon" aria-hidden="true">⌁</span> Real Estate Analytics <span class="division">/</span> <span class="brand-product">Lead Prioritization</span></span><span class="mode"><span></span> SYNTHETIC SANDBOX</span></div></header>
+<main class="wrap">
+<section class="hero">
+ <div><p class="eyebrow">SALES OPERATIONS &nbsp;/&nbsp; MODEL VALIDATION</p><h1>Lead Prioritization Studio</h1><p>Decide which leads deserve a closer look. Compare two scoring policies, adjust the review budget, and export a human review queue.</p></div>
+ <a id="export" class="action disabled" href="/api/queue.csv" aria-disabled="true"><span aria-hidden="true">↓</span> Download queue CSV</a>
+</section>
+<section class="control surface" aria-labelledby="policy-title">
+ <div class="control-heading"><h2 id="policy-title">Review policy</h2><p>Changes run against an independent synthetic test set.</p></div>
+ <div><label for="budget">Review budget <strong id="budget-value">25%</strong></label><input type="range" id="budget" min="5" max="100" value="25"></div>
+ <div><label for="threshold">Score cutoff <strong id="threshold-value">—</strong></label><input type="range" id="threshold" min="0" max="1" step=".01" value=".50"></div>
+ <button id="pso" type="button" class="secondary">Use PSO cutoff</button>
+</section>
+<div id="load" class="status" role="status" aria-live="polite">Training the model on synthetic data…</div>
+<section id="metrics" class="metric-grid" aria-label="Selected policy results" aria-busy="true">
+ <article class="surface metric"><h2>Leads queued</h2><strong id="reviewed">—</strong><p id="record-note">Held-out synthetic records</p></article>
+ <article class="surface metric"><h2>Queue precision</h2><strong id="precision">—</strong><p>Conversions among queued leads</p></article>
+ <article class="surface metric"><h2>Conversion coverage</h2><strong id="recall">—</strong><p>Share of all test conversions queued</p></article>
+ <article class="surface metric accent"><h2>Simulated net value</h2><strong id="value">—</strong><p>Illustrative points, not revenue</p></article>
+</section>
+<section class="detail-grid">
+ <article class="surface detail">
+   <p class="eyebrow">HELD-OUT COMPARISON</p><h2>Fixed cutoff vs. PSO</h2><p>Each policy uses the same budget. Net value rewards conversion coverage while charging for every review.</p>
+   <div id="comparison"></div>
+   <p id="tradeoff" class="callout"></p>
+ </article>
+ <article class="surface detail">
+   <p class="eyebrow">MANUAL REVIEW</p><h2>Top queued leads</h2><p>A ranked preview. The CSV includes every lead selected by the current policy.</p>
+   <div class="table-wrap"><table><thead><tr><th scope="col">Lead</th><th scope="col">Score</th><th scope="col">Views</th><th scope="col">Visits</th></tr></thead><tbody id="queue"></tbody></table></div>
+ </article>
+</section>
+<details class="surface details"><summary>How the model works and when to use it</summary><p>Logistic regression scores four synthetic signals: property views, return visits, budget match, and recent inquiry. Particle swarm optimization selects a threshold on validation data only. The dashboard evaluates every policy on 300 separate synthetic leads. Review capacity is enforced after thresholding.</p><p>A small sales team could use this workflow to decide which incoming inquiries to review first. The demo does not contact anyone, connect to a CRM, or prove real conversion gains. An exact threshold search is a stronger benchmark for the one-dimensional optimization problem.</p></details>
+</main>
+<footer class="wrap">Synthetic portfolio demo &nbsp;·&nbsp; No live CRM connection or automated outreach</footer>
+</body>
+</html>
+
